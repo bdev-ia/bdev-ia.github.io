@@ -3,7 +3,7 @@
 # BDEV Artificial Intelligence Ecosystem 🤖
 `bdev-ia.github.io`
 
-**Official GitHub Pages portal for [os.braco.dev](https://os.braco.dev) - AI-Native Developer Tooling, OpenCode Skills, TypeScript Plugins & Automated Code Auditors by BRACODEV (`BDEV`).**
+**Official GitHub Pages portal for [ia.braco.dev](https://ia.braco.dev) - AI-Native Developer Tooling, OpenCode Skills, TypeScript Plugins & Automated Code Auditors by BRACODEV (`BDEV`).**
 
 [![Live Site](https://img.shields.io/badge/Portal-ia.braco.dev-22d3ee?style=flat-square)](https://ia.braco.dev)
 [![Brand Hub](https://img.shields.io/badge/Brand-braco.dev-a855f7?style=flat-square)](https://braco.dev/es)
@@ -18,7 +18,7 @@
 
 **BDEV IA** (`ia.braco.dev`) is the open-source AI engineering lab of **[BRACODEV (BDEV)](https://braco.dev)**. We build lightweight, deterministic, and high-precision tooling designed to integrate seamlessly into modern AI coding agents (such as **OpenCode**, **Ollama**, and multi-LLM workflows).
 
-This repository hosts the static web portal published at **[https://ia.braco.dev](https://ia.braco.dev)** via GitHub Pages, connecting our AI agent tooling with governance documents and the open-source ecosystem at [os.braco.dev](https://os.braco.dev).
+This repository hosts the static web portal published at **[https://ia.braco.dev](https://ia.braco.dev)** via GitHub Pages, connecting our AI agent tooling with governance documents and the open-source ecosystem at [ia.braco.dev](https://ia.braco.dev).
 
 Our ecosystem focuses on eliminating repetitive engineering friction—catching database bottlenecks, environment drift, flaky tests, and unsafe migrations before they reach production.
 
