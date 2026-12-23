@@ -1,0 +1,58 @@
+name: Build and Deploy Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+
+      - name: Prepare dist artifact
+        run: |
+          rm -rf dist
+          mkdir -p dist/assets/css dist/assets/scripts dist/assets/img
+          cp -r public/* dist/ 2>/dev/null || true
+          cp -r assets/img/* dist/assets/img/ 2>/dev/null || true
+
+      - name: Minify HTML, CSS, and JS
+        run: |
+          npx --yes html-minifier-terser \
+            --collapse-whitespace \
+            --remove-comments \
+            --minify-css true \
+            --minify-js true \
+            index.html -o dist/index.html
+          npx --yes csso-cli assets/css/main.css -o dist/assets/css/main.min.css
+          npx --yes terser assets/scripts/app.js --compress --mangle -o dist/assets/scripts/app.min.js
+          sed -i 's|./assets/css/main.css|./assets/css/main.min.css|g; s|./assets/scripts/app.js|./assets/scripts/app.min.js|g' dist/index.html
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
